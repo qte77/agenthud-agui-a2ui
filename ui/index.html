@@ -27,6 +27,31 @@
       name="description"
       content="AG-UI event replay + A2UI component rendering in a static Vite/React app: different user intents compose different UI layouts from one standard A2UI catalog."
     />
+    <!-- Agent readiness (#276): markdown twin of this page (ui/public/index.md) and schema.org data. -->
+    <link rel="alternate" type="text/markdown" href="/index.md" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "agenthud",
+            "url": "https://qte77.github.io/agenthud-agui-a2ui/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "agenthud",
+            "description": "AG-UI event replay + A2UI component rendering in a static Vite/React app: different user intents compose different UI layouts from one standard A2UI catalog.",
+            "url": "https://qte77.github.io/agenthud-agui-a2ui/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "author": { "@type": "Person", "name": "qte77", "url": "https://github.com/qte77" },
+            "sameAs": ["https://github.com/qte77/agenthud-agui-a2ui"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
