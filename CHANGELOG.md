@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `ui/index.html`, `ui/public/index.md`: **agent-readiness quick wins for the page itself** (#276).
+  The `<head>` now declares a markdown twin (`<link rel="alternate" type="text/markdown">`, pointing
+  at the new `index.md`) and schema.org JSON-LD with a `WebSite` and a `SoftwareApplication` node.
+  They target the `markdown-twins` and `schema-type-breadth` findings for this property (confirmed on
+  the next scan). The
+  origin-root items (`/.well-known/*`, `/auth.md`, `/developers`) belong in `qte77.github.io` and are
+  not part of this change.
+
 - `worker/src/a2a/handler.ts`: **A2A protocol v1.0.0** (#278). `POST /a2a` answers the v1.0
   `SendMessage` method: the result is `{"task": …}`, with no `kind` fields, `ROLE_AGENT`, and
   `TASK_STATE_COMPLETED` / `TASK_STATE_FAILED`. The v0.3 `message/send` method still answers in its old
