@@ -10,5 +10,8 @@
   "MD033": false, // inline HTML: allowed (img/details/summary/br)
   "MD024": { "siblings_only": true }, // duplicate headings OK if not siblings
   "MD041": false, // first line need not be a top-level heading
-  "MD060": false // table pipe alignment not required (long URL cells)
+  "MD060": false, // table pipe alignment not required (long URL cells)
+  // A frontmatter `title:` plus its matching `# H1` (docs-governance frontmatter-convention) is not
+  // two top-level headings; without this every conforming file fails MD025 (shared config value)
+  "MD025": { "front_matter_title": "" }
 }
