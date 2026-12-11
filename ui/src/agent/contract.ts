@@ -34,7 +34,7 @@ export const A2UIComponentSchema = z
     component: z
       .record(z.string(), z.unknown())
       .refine((c) => Object.keys(c).length === 1, {
-        message: "component must name exactly one A2UI type",
+        error: "component must name exactly one A2UI type",
       }),
   })
   .refine(
@@ -42,7 +42,7 @@ export const A2UIComponentSchema = z
       const card = comp.component.Card;
       return card === undefined || CardPropsSchema.safeParse(card).success;
     },
-    { message: "Card requires a single `child` (a component id string), not `children`" }
+    { error: "Card requires a single `child` (a component id string), not `children`" }
   );
 
 export const BeginRenderingMessageSchema = z.object({
@@ -101,7 +101,7 @@ function buildComponentGraph(messages: A2UIMessage[]): Map<string, string[]> {
 export const A2UIMessageBatchSchema = z
   .array(A2UIMessageSchema)
   .refine((messages) => !hasCycle(buildComponentGraph(messages)), {
-    message: "circular component reference — the component tree must be acyclic",
+    error: "circular component reference — the component tree must be acyclic",
   });
 
 // ---- Recording (INTERNAL: pre-baked demo JSON) ----

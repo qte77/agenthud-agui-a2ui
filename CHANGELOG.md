@@ -40,6 +40,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `ui/src/agent/contract.ts`: the three custom `.refine()` messages (component type count,
+  Card `child`, acyclic tree) use zod 4's `error` option instead of the deprecated `message`.
+  The text is unchanged. typescript-eslint 8.74 reports `message` as `no-deprecated`, which
+  failed lint on the grouped npm update. New tests check that each message reaches the parse
+  issues.
 - CI and GitHub Pages workflows set up Node 24 instead of 22 (estate move to Node 24 only). In the Pages workflow, `pages: write` and `id-token: write` move from the workflow level to the `deploy` job, the only job that uses them. `.github/CONTRIBUTING.md` now says Node.js 24.15+.
 - `worker/README.md`, `worker/wrangler.toml`, `worker/package.json`: the Worker is described as it is
   now, covering the BYOK relay, the agent-native routes, the keyless free render and the trial tier.
