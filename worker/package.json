@@ -18,7 +18,7 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "minimatch": "11.0.1"
+    "minimatch": "11.0.10"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5",
