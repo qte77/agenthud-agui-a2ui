@@ -19,8 +19,8 @@ set -a; source worker/.env; set +a    # deploy does NOT auto-load .env — sourc
 cd worker && npx wrangler deploy --env=""   # --env="" = the top-level (production) env
 ```
 
-- **Token:** the **"Edit Cloudflare Workers"** template (dash → API Tokens), scoped to your account
-  + a TTL. Minimal custom equivalent = `Workers Scripts: Edit` + `Account Settings: Read`. Never the
+- **Token:** the **"Edit Cloudflare Workers"** template (dash → API Tokens), scoped to your account +
+  a TTL. Minimal custom equivalent = `Workers Scripts: Edit` + `Account Settings: Read`. Never the
   Global API Key.
 - **Account ID:** `wrangler whoami`, or dash → Workers & Pages → right sidebar.
 - **`worker/.env`** holds `CLOUDFLARE_API_TOKEN` (+ `CLOUDFLARE_ACCOUNT_ID`) for non-interactive

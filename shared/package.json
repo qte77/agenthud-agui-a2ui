@@ -22,6 +22,6 @@
   },
   "overrides": {
     "vite": "8.2.4",
-    "minimatch": "11.0.1"
+    "minimatch": "11.0.10"
   }
 }

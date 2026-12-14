@@ -24,7 +24,7 @@ Use the **TypeScript-only** stack. The simplest real path is **BYOK in-browser**
 A2UI component batches that feed the existing `applyA2UIEvent` seam. `zod` is the
 single contract for both internal (recordings) and external (live agent) data.
 
-**Pros vs the Pydantic stack**
+### Pros vs the Pydantic stack
 
 - Static-first: BYOK runs 100% in the browser on GitHub Pages — no server.
 - Single language: one toolchain shared with the frontend; one zod contract (DRY).
@@ -32,7 +32,7 @@ single contract for both internal (recordings) and external (live agent) data.
   Worker, or Node.
 - Reuses existing deps (`zod`, `@ag-ui/core`) and the `applyA2UIEvent` render seam.
 
-**Cons / what we give up**
+### Cons / what we give up
 
 - Pydantic-AI's tool-arg validation + automatic reprompting is best-in-class; the
   Vercel AI SDK offers equivalent zod validation + `experimental_repairToolCall` but
