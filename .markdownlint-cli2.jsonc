@@ -1,0 +1,7 @@
+{
+  // Scope only: which Markdown files the linter skips. The rules stay in
+  // `.markdownlint.jsonc`; with no "config" key here, markdownlint-cli2 still applies them,
+  // and the shared lint-md-links workflow keeps this repo's own rules file.
+  // Plans and handoffs are dated working notes, not maintained docs, so they are not linted.
+  "ignores": ["docs/plans/**", "docs/handoffs/**"]
+}

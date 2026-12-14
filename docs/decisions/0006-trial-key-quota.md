@@ -58,8 +58,8 @@ this feature — the DO, the trial model call, the UI wiring — introduces any 
 
 ## Consequences
 
-- First Durable Objects usage in this repo. `worker/wrangler.toml` gains a `durable_objects.bindings`
-  + `migrations` block (mirrored under `[env.dev]` — bindings aren't inherited by named envs, unlike
+- First Durable Objects usage in this repo. `worker/wrangler.toml` gains a `durable_objects.bindings` +
+  `migrations` block (mirrored under `[env.dev]` — bindings aren't inherited by named envs, unlike
   migrations, which apply globally unless overridden).
 - `worker/vitest.config.ts` (new) aliases the Workers-runtime-only `cloudflare:workers` module to a
   local stub (`worker/test/stubs/cloudflare-workers.ts`) so plain `vitest run` can resolve

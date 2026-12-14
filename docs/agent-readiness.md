@@ -80,8 +80,8 @@ Consequences (each cost real time to learn):
   `sameAs`); `/.well-known/agent-card.json`, `ai-catalog.json`, `agent-skills/index.json`,
   `mcp/server-card.json`, `oauth-*` metadata; `/openapi.json`; `/auth.md`; `/contact`+`/privacy`;
   agent-friendly `404`. (Header-dependent ones are capped here — see finding #3.)
-- **[Worker · agenthud]** live MCP (`/mcp`) + A2A (`/a2a`), JSON error envelopes, `WWW-Authenticate`
-  + OAuth PRM (the MCP SDK exports `oauthMetadataResponse`/`requireBearerAuth`/
+- **[Worker · agenthud]** live MCP (`/mcp`) + A2A (`/a2a`), JSON error envelopes, `WWW-Authenticate` +
+  OAuth PRM (the MCP SDK exports `oauthMetadataResponse`/`requireBearerAuth`/
   `getOAuthProtectedResourceMetadataUrl`), rate-limit headers, versioning, MCP Apps (`ui://`).
 - **[in-page · agenthud `ui/`]** WebMCP (`document.modelContext.registerTool` + tool-attribute forms).
 - **[external]** Wikipedia/Wikidata entity, npm/PyPI SDK, ChatGPT app directory, skills.sh.
@@ -100,8 +100,8 @@ Consequences (each cost real time to learn):
 ## Remaining gaps at 56/100 (ranked, grouped by where)
 
 **Origin-root static (cheap, `qte77/qte77.github.io`):**
-`/.well-known/ai-catalog.json` (ARD) · `/.well-known/agent-skills/index.json` · `/.well-known/mcp/server-card.json`
-+ a `/.well-known/mcp` or llms.txt MCP reference · **`/auth.md`** (WorkOS structure — the Auth goal is the
+`/.well-known/ai-catalog.json` (ARD) · `/.well-known/agent-skills/index.json` · `/.well-known/mcp/server-card.json` +
+a `/.well-known/mcp` or llms.txt MCP reference · **`/auth.md`** (WorkOS structure — the Auth goal is the
 lowest-scoring) + `/.well-known/oauth-protected-resource` · `/index.md` + `.md` twins + `<link rel="alternate"
 type="text/markdown">` · fix llms.txt dead links (drop the raw `/mcp` link) · JSON-LD breadth (FAQPage,
 Organization `contactPoint`/`address`) · `schemamap:` in robots · `/contact` + `/privacy` (500+ chars) ·

@@ -11,7 +11,7 @@ The app is static (GitHub Pages); the edge proxy is *our* code on Cloudflare's r
 proxy exists **only for the non-CORS endpoint** (Google) — CORS-friendly providers
 are called directly from the browser. Worker specifics live in [`worker/README.md`][worker-readme].
 
-```
+```text
         ┌──────────────── OURS (code we author + host) ─────────────────┐
         │   Browser — static app on GitHub Pages                        │
         │   https://qte77.github.io/agenthud-agui-a2ui/                  │
