@@ -40,6 +40,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `.markdownlint-cli2.jsonc` (new), `docs/`: **Markdown lint scope for the recursive shared
+  workflow.** The newer `lint-md-links` workflow lints every `.md` file, not only the root ones.
+  `docs/plans/` and `docs/handoffs/` (dated working notes) are left out; the rules stay in
+  `.markdownlint.jsonc`. Eight hits in four docs are fixed without changing their wording:
+  wrapped lines starting with `+`, two bold lines used as headings, and a code fence with no
+  language.
+
 - `ui/src/agent/contract.ts`: the three custom `.refine()` messages (component type count,
   Card `child`, acyclic tree) use zod 4's `error` option instead of the deprecated `message`.
   The text is unchanged. typescript-eslint 8.74 reports `message` as `no-deprecated`, which
