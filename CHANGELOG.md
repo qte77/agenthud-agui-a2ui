@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
 ### Added
 
 - `ui/index.html`, `ui/public/index.md`: **agent-readiness quick wins for the page itself** (#276).
@@ -90,6 +92,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `ui/src/DashboardShell.tsx`: **the dashboard stacks on narrow viewports** (#240). Below the `md`
+  breakpoint (768px) the A2UI surface takes the full width, the sidebar sits underneath it at a
+  fixed 70vh, and the page scrolls; before, the surface shared the row with the fixed-width sidebar.
+  From `md` up the layout classes are unchanged (#312).
+
 - `worker/src/body.ts`, `worker/src/mcp/server.ts`: **the shared 1 MiB body cap now covers
   `POST /mcp` and chunked bodies.** `readCappedBody` reads the body stream chunk by chunk and cancels
   it once the bytes pass the cap, so a body without a usable `Content-Length` is no longer buffered
@@ -173,6 +180,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (resolved within range in `shared/`), which brings `@vitest/mocker` to `4.1.12`
   ([GHSA-xp26-3454-mjgp](https://github.com/advisories/GHSA-xp26-3454-mjgp),
   [GHSA-qxg6-89mg-rqv8](https://github.com/advisories/GHSA-qxg6-89mg-rqv8), alerts #101-#105, #107).
+- `shared/`, `ui/`, `worker/` `package.json` and lockfiles: the dev-only `minimatch` override moves
+  from `11.0.1` to `11.0.10`, clearing Dependabot alerts #121-#123 (high, first patched `11.0.7`)
+  and #130-#132 (medium, first patched `11.0.8`) (#362).
 
 ## [0.5.0] - 2026-08-25
 
