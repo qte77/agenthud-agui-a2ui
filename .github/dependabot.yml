@@ -3,9 +3,9 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/ui"
+    directories: ["/ui", "/worker"]
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       npm:
         patterns: ["*"]
@@ -30,27 +30,12 @@ updates:
       # Let TS majors land in a deliberate PR once typescript-eslint supports them.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-  - package-ecosystem: "npm"
-    directory: "/worker"
-    schedule:
-      interval: "weekly"
-    groups:
-      npm:
-        patterns: ["*"]
-    labels: ["dependencies", "npm"]
-    commit-message:
-      prefix: "chore(deps)"
-    ignore:
-      # Same TypeScript cap as /ui — typescript-eslint peers at <6.1.0, so a TS major auto-bump
-      # breaks `npm ci` here too.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
       # NOTE: @cloudflare/workers-types majors are NOT ignored any more — wrangler >=4.110 peers on
       # ^5, so pinning it at ^4 was itself the ERESOLVE. Keep it tracking wrangler's peer.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       github-actions:
         patterns: ["*"]
