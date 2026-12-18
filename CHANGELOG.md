@@ -11,6 +11,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` file that imported it is removed. Claude Code
   loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 
+### Security
+
+- `shared/package.json` overrides: `vite` 8.2.4 -> 8.2.6 for the critical advisory GHSA-p4f5-76q4-ffq7
+  (Dependabot alert #137). Vite is dev-only here, pulled in by `vitest`.
+
 ## [0.6.0] - 2026-12-14
 
 ### Added
