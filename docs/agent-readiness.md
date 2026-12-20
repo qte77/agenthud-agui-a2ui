@@ -149,7 +149,7 @@ it.**
 
 ## Estate pattern
 
-Bank these as a reusable **baseline** in an internal baseline, generated via
+Bank these as a reusable **baseline** in an internal template, generated via
 `qte77/gha-llms-txt-action`, with an estate-wide skills index from `qte77/gha-repo-index`; backport the
 Worker pattern to `sortmy.london` (ldnmxx-hack); consolidate the shared A2UI contract + reusable MCP tool
 factories into `@qte77/a2ui-agui-kit` (arc 018).
