@@ -169,7 +169,7 @@ interface RpcRequest { jsonrpc?: unknown; id?: unknown; method?: unknown; params
  *  a string, a number or null (absent = notification); an object, array or boolean is invalid. */
 function validateEnvelope(req: RpcRequest): Response | RpcId {
   const validId = req.id === undefined || req.id === null || typeof req.id === "string" || typeof req.id === "number";
-  const id: RpcId = validId ? ((req.id ?? null) as RpcId) : null;
+  const id = validId ? ((req.id ?? null) as RpcId) : null;
   if (req.jsonrpc !== "2.0" || !validId || typeof req.method !== "string") {
     return rpcError(id, -32600, "Invalid Request");
   }
